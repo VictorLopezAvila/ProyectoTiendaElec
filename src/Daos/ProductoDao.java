@@ -86,6 +86,21 @@ public class ProductoDao {
             System.out.println("Error al conectar" + ex);
         }
         return null;
+    }
+    
+    public ProductoDto buscarPorId(int id) {
+        try {
+            Connection cn = getConnection();
+            PreparedStatement ps = cn.prepareStatement("SELECT * FROM productos WHERE id_producto=?");
+            ps.setInt(1, id);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()){
+                return new ProductoDto(rs.getString(1),rs.getString(2),rs.getDouble(3),rs.getInt(4),rs.getInt(5));
+            }
+        } catch (SQLException ex) {
+            System.out.println("Error al conectar" + ex);
+        }
+        return null;
     } 
     
     public List<ProductoDto> obtenerTodo(){ 
