@@ -4,6 +4,8 @@
  */
 package Entidades;
 
+import Excepciones.ValorInvalido;
+
 /**
  *
  * @author duvan
@@ -19,14 +21,54 @@ public class Usuario {
     public String getContrasena() {return Contrasena;}
     public Roles getRol() {return Rol;}
 
-    public void setContrasena(String Contraseña) {this.Contrasena = Contraseña;}
-    public void setRol(Roles Rol) {this.Rol = Rol;}
+    public void setContrasena(String Contraseña) throws ValorInvalido {
+        if(Contraseña.equals(this.Contrasena)){
+            throw new ValorInvalido("La contraseña nueva no puede ser igual a la anterior");
+        }
+        ValidarContrasena(Contraseña);
+        this.Contrasena = Contraseña;
+    }
 
-    public Usuario( String Usuario, String Contrasena, Roles Rol) {
+    public Usuario(String Usuario, String Contrasena, Roles Rol) throws ValorInvalido {
         this.Id = String.valueOf((Rol.getRoles().toLowerCase().trim()+Usuario.toLowerCase().trim()).hashCode());
-        this.Usuario = Usuario;
+        ValidarUsuario(Usuario);
+        this.Usuario = Usuario.toLowerCase().trim();
+        ValidarContrasena(Contrasena);
         this.Contrasena = Contrasena;
         this.Rol = Rol;
+    }
+    
+    private void ValidarUsuario(String usuario) throws ValorInvalido {
+        if (usuario == null || "".equals(usuario.trim())) {
+            throw new ValorInvalido("El nombre de usuario no puede estar vacío");
+        }
+        if (usuario.length() < 4) {
+            throw new ValorInvalido("El nombre de usuario no puede tener menos de 4 caracteres");
+        }
+        if (!usuario.matches("^\\S+$")) {
+            throw new ValorInvalido("El nombre de usuario no puede contener espacios");
+        }
+    }
+    
+    private void ValidarContrasena(String contrasena) throws ValorInvalido{
+        if (contrasena == null || "".equals(contrasena.trim())) {
+            throw new ValorInvalido("La contraseña no puede estar vacía");
+        }
+        if(contrasena.length()<8){
+            throw new ValorInvalido("La contraseña no puede tener menos de 8 caracteres");
+        }
+        if (!contrasena.matches("^(?=.*[A-Za-z])(?=.*\\d)(?=.*[^A-Za-z0-9]).+$")) {
+            throw new ValorInvalido("La contraseña debe contener al menos una letra, un número y un símbolo Ejemplo Ejemplo123@");
+        }
+        if(!contrasena.equals(contrasena.trim())){
+            throw new ValorInvalido("La contraseña no puede tener espacios al inicio o final");
+        }
+    }
+    
+    private void ValidarRol(Roles rol) throws ValorInvalido{
+        if(rol==null){
+            throw new ValorInvalido("El rol no puede ser nulo");
+        }
     }
 
     @Override
