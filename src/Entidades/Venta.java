@@ -39,6 +39,13 @@ public class Venta {
     public double getImpuesto() {return Impuesto;}
     public double getTotal() {return Total;}
 
+    public void ActualizarVectore(Producto[] Productos,int[] Cantidad,double[] Precio) throws ValorInvalido{
+        ValidarVectores(Productos, Cantidad, Precio);
+        this.ProductosVendidos = Productos;
+        this.CantidadProd = Cantidad;
+        this.PrecioProd = Precio;
+    }
+
     public Venta(int Id, LocalDate Fecha, Cliente Cliente, Producto[] ProductosVendidos, int[] CantidadProd, double[] PrecioProd) throws ValorInvalido {
         ValidarId(Id);
         this.Id = Id;
@@ -46,7 +53,7 @@ public class Venta {
         this.Fecha = Fecha;
         ValidarCliente(Cliente);
         this.Cliente = Cliente;
-        ValidarVectores();
+        ValidarVectores(ProductosVendidos,CantidadProd,PrecioProd);
         this.ProductosVendidos = ProductosVendidos;
         this.CantidadProd = CantidadProd;
         this.PrecioProd = PrecioProd;
@@ -60,7 +67,7 @@ public class Venta {
     }
     
     private void ValidarFecha(LocalDate fecha) throws ValorInvalido{
-        if (fecha == null || "".equals(fecha)) {
+        if (fecha == null) {
             throw new ValorInvalido("La fecha no puede estar vacía");
         }
         if(fecha.isAfter(LocalDate.now())){
@@ -75,34 +82,34 @@ public class Venta {
         }
     }
     
-    private void ValidarVectores() throws ValorInvalido {
-        if (ProductosVendidos == null) {
+    private void ValidarVectores(Producto[] productos,int[] cantidad,double[] precio) throws ValorInvalido {
+        if (productos == null) {
             throw new ValorInvalido("El vector de productos vendidos no puede ser nulo");
         }
-        if (CantidadProd == null) {
+        if (cantidad == null) {
             throw new ValorInvalido("El vector de cantidades no puede ser nulo");
         }
-        if (PrecioProd == null) {
+        if (precio == null) {
             throw new ValorInvalido("El vector de precios no puede ser nulo");
         }
 
-        if (ProductosVendidos.length != CantidadProd.length || ProductosVendidos.length != PrecioProd.length) {
+        if (productos.length != cantidad.length || productos.length != precio.length) {
             throw new ValorInvalido("Los vectores de productos, cantidades y precios deben tener la misma longitud");
         }
      
-        if (ProductosVendidos.length == 0) {
+        if (productos.length == 0) {
             throw new ValorInvalido("Debe haber al menos menos un producto vendido");
         }
         
-        for (int i = 0; i < ProductosVendidos.length; i++) {
-            if (ProductosVendidos[i] == null) {
+        for (int i = 0; i < productos.length; i++) {
+            if (productos[i] == null) {
                 throw new ValorInvalido("Hay un producto nulo en la lista de productos vendidos (posición " + (i + 1) + "");
             }
-            String nombreProd = ProductosVendidos[i].getNombre();
-            if (CantidadProd[i] <= 0) {
+            String nombreProd = productos[i].getNombre();
+            if (cantidad[i] <= 0) {
                 throw new ValorInvalido("La cantidad del producto " + nombreProd + " debe ser mayor que cero");
             }
-            if (PrecioProd[i] <= 0) {
+            if (precio[i] <= 0) {
                 throw new ValorInvalido("El precio del producto " + nombreProd + " debe ser mayor que cero");
             }
         }

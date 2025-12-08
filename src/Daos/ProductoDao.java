@@ -10,6 +10,8 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -84,6 +86,21 @@ public class ProductoDao {
             System.out.println("Error al conectar" + ex);
         }
         return null;
-
     } 
+    
+    public List<ProductoDto> obtenerTodo(){ 
+        try {
+            Connection cn = getConnection();
+            PreparedStatement ps = cn.prepareStatement("SELECT * FROM productos");
+            ResultSet rs= ps.executeQuery();
+            List<ProductoDto> list=new ArrayList(); 
+            while (rs.next()){
+                list.add(new ProductoDto(rs.getString(1),rs.getString(2),rs.getDouble(3),rs.getInt(4),rs.getInt(5)));
+            }
+            return list;
+        } catch (SQLException ex) {
+            System.out.println("Error: "+ex);
+        }
+        return null;
+    }
 }
