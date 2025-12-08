@@ -90,18 +90,34 @@ public class ClienteDao {
         }
         return null;
     }
+    
+   
     public List<ClienteDto> obtenerTodo() throws Exception{ 
-        try {
-            Connection cn = getConnection();
-            PreparedStatement ps = cn.prepareStatement("SELECT * FROM clientes");
-            ResultSet rs= ps.executeQuery();
-            List<ClienteDto> list=new ArrayList(); 
-            while (rs.next()){
-                list.add(new ClienteDto(rs.getString(1),rs.getString(2),rs.getString(3),rs.getString(4),rs.getString(5),rs.getString(6),rs.getString(7),rs.getString(8),rs.getInt(9)));
-            }
-            return list;
-        } catch (SQLException ex) {
-            throw new Exception("Error: "+ex);
+          List<ClienteDto> list = new ArrayList<>();
+
+    try {
+        Connection cn = getConnection();
+        PreparedStatement ps = cn.prepareStatement("SELECT * FROM clientes");
+        ResultSet rs = ps.executeQuery();
+
+        while (rs.next()) {
+            list.add(new ClienteDto(
+                    rs.getString("Cedula"),
+                    rs.getString("Nombre1"),
+                    rs.getString("Nombre2"),
+                    rs.getString("Apellido1"),
+                    rs.getString("Apellido2"),
+                    rs.getString("Direccion"),
+                    rs.getString("Telefono"),
+                    rs.getString("Correo"),
+                    rs.getInt("ComprasRealizadas")
+            ));
         }
+
+    } catch (SQLException ex) {
+        System.out.println("Error: " + ex);
+    }
+
+    return list;
     }
 }

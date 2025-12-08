@@ -24,7 +24,6 @@ public class FrmClientes extends javax.swing.JFrame {
     public FrmClientes() {
         initComponents();
         modelosClientes = (DefaultTableModel) tblClientes.getModel();
-        cargarClientesEnTabla(ClienteDao.obtenerTodo());
     }
 
     /**
@@ -335,7 +334,13 @@ public class FrmClientes extends javax.swing.JFrame {
                 comprasRealizadas
         );
         // Llamar al DAO para guardar en la BD
-        ClienteDao.guardar(dto);
+         try {
+            ClienteDao.guardar(dto); 
+            cargarClientesEnTabla(ClienteDao.obtenerTodo()); 
+            limpiarcampos();  
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
     }//GEN-LAST:event_btnGuardarActionPerformed
 
     private void TfdNombre2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TfdNombre2ActionPerformed
@@ -352,9 +357,13 @@ public class FrmClientes extends javax.swing.JFrame {
         if (cedula.isEmpty()) {
             return;
         }
-        ClienteDao.eliminar(cedula);
-
-        limpiarcampos();
+        try {
+            ClienteDao.eliminar(cedula);   
+            cargarClientesEnTabla(ClienteDao.obtenerTodo());    
+            limpiarcampos();      
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
     }//GEN-LAST:event_btnEliminarActionPerformed
 
     private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
@@ -363,22 +372,27 @@ public class FrmClientes extends javax.swing.JFrame {
             return; // no busca si está vacío
         }
 
-        ClienteDto dto = ClienteDao.buscar(cedula);
+         try {
+            ClienteDto dto = ClienteDao.buscar(cedula); 
+            
+            if (dto == null) {
+                limpiarcampos();
+                return;
+            }
 
-        if (dto == null) {
-            limpiarcampos();
-            return;
+            TfdCedula.setText(dto.getCedula());
+            TfdNombre1.setText(dto.getNombre1());
+            TfdNombre2.setText(dto.getNombre2());
+            TfdApellido1.setText(dto.getApellido1());
+            TfdApellido2.setText(dto.getApellido2());
+            TfdDireccion.setText(dto.getDireccion());
+            TfdTelefono.setText(dto.getTelefono());
+            TfdCorreo.setText(dto.getCorreo());
+            TfdCompRealizadas.setText(String.valueOf(dto.getComprasRealizadas()));
+
+        } catch (Exception ex) {  
+            ex.printStackTrace();
         }
-
-        TfdCedula.setText(dto.getCedula());
-        TfdNombre1.setText(dto.getNombre1());
-        TfdNombre2.setText(dto.getNombre2());
-        TfdApellido1.setText(dto.getApellido1());
-        TfdApellido2.setText(dto.getApellido2());
-        TfdDireccion.setText(dto.getDireccion());
-        TfdTelefono.setText(dto.getTelefono());
-        TfdCorreo.setText(dto.getCorreo());
-        TfdCompRealizadas.setText(String.valueOf(dto.getComprasRealizadas()));
     }//GEN-LAST:event_btnBuscarActionPerformed
 
     public void limpiarcampos() {
@@ -391,7 +405,7 @@ public class FrmClientes extends javax.swing.JFrame {
     
     private void cargarClientesEnTabla(List<ClienteDto> clientes) {
     modelosClientes.setRowCount(0);
-
+    
     for (ClienteDto dto : clientes) {
         modelosClientes.addRow(new Object[]{
             dto.getCedula(),

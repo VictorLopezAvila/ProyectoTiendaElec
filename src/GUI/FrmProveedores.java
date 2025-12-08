@@ -23,7 +23,6 @@ public class FrmProveedores extends javax.swing.JFrame {
     public FrmProveedores() {
         initComponents();
         modeloProveedores = (DefaultTableModel) tblProveedores.getModel();
-        cargarProveedoresEnTabla();
     }
 
     /**
@@ -220,10 +219,15 @@ public class FrmProveedores extends javax.swing.JFrame {
 
         int id = (int) tblProveedores.getValueAt(fila, 0);
 
-        proveedorDao.eliminar(id);
+        try {
+            proveedorDao.eliminar(id);
+            cargarProveedoresEnTabla();
+            limpiarcampos();
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
 
-        cargarProveedoresEnTabla();
-        limpiarcampos();
+        
     }//GEN-LAST:event_btnEliminarActionPerformed
 
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
@@ -264,17 +268,21 @@ public class FrmProveedores extends javax.swing.JFrame {
        String nombre = TfdNombre1.getText().trim();
         if (nombre.isEmpty()) return;
 
-        ProveedorDto dto = proveedorDao.buscar(nombre);
+        try {
+            ProveedorDto dto = proveedorDao.buscar(nombre); 
 
-        if (dto == null) {
-            limpiarcampos();
-            return;
+            if (dto == null) {
+                limpiarcampos();
+                return;
+            }
+            TfdCedula.setText(Integer.toString(dto.getId()));
+            TfdNombre1.setText(dto.getNombre());
+            TfdTelefono.setText(dto.getTelefono());
+            TfdDireccion.setText(dto.getDireccion());
+
+        } catch (Exception ex) {  
+            ex.printStackTrace();
         }
-
-        TfdCedula.setText(Integer.toString(dto.getId()));
-        TfdNombre1.setText(dto.getNombre());
-        TfdTelefono.setText(dto.getTelefono());
-        TfdDireccion.setText(dto.getDireccion());
     }//GEN-LAST:event_btnBuscarActionPerformed
 
     
@@ -285,7 +293,7 @@ public class FrmProveedores extends javax.swing.JFrame {
         TfdDireccion.setText("");
     }
     
-    private void cargarProveedoresEnTabla() {
+    private void cargarProveedoresEnTabla() throws Exception {
     modeloProveedores.setRowCount(0); // limpiar tabla
 
     for (ProveedorDto dto : proveedorDao.obtenerTodo()) {

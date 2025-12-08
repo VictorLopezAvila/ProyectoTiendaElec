@@ -34,7 +34,7 @@ public class UsuarioControlador_Inicio_Sesion {
             throw new ValorInvalido("Usuario no encontrado");
         }
 
-        if (!dto.getContrasena().equals(contrasena)) {
+        if (Integer.parseInt(dto.getContrasena()) != contrasena.hashCode()) {
             throw new ValorInvalido("Contraseña incorrecta");
         }
 
