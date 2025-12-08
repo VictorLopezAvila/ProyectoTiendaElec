@@ -57,9 +57,6 @@ public class Usuario {
         if(contrasena.length()<8){
             throw new ValorInvalido("La contraseña no puede tener menos de 8 caracteres");
         }
-        if (!contrasena.matches("^(?=.*[A-Za-z])(?=.*\\d)(?=.*[^A-Za-z0-9]).+$")) {
-            throw new ValorInvalido("La contraseña debe contener al menos una letra, un número y un símbolo Ejemplo Ejemplo123@");
-        }
         if(!contrasena.equals(contrasena.trim())){
             throw new ValorInvalido("La contraseña no puede tener espacios al inicio o final");
         }

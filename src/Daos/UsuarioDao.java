@@ -72,7 +72,7 @@ public class UsuarioDao {
     public UsuarioDto buscarPorNombre(String nombre) throws Exception {
         try {
             Connection cn = getConnection();
-            PreparedStatement ps = cn.prepareStatement("SELECT * FROM usuarios WHERE username=?");
+            PreparedStatement ps = cn.prepareStatement("SELECT * FROM usuarios WHERE usuario=?");
             ps.setString(1, nombre);
             ResultSet rs = ps.executeQuery();
             while (rs.next()){
