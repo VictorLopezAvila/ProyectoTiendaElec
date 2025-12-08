@@ -23,7 +23,7 @@ public class ProductoDao {
     private final String password;
 
     public ProductoDao() {
-        this.url = "jdbc:mysql://localhost:3306/TiendaApp?useSSL=false&serverTimezone=UTC";
+        this.url = "jdbc:mysql://localhost:3306/tienda_electronica?useSSL=false&serverTimezone=UTC";
         this.user = "Admin";
         this.password = "Admin123@";
     }

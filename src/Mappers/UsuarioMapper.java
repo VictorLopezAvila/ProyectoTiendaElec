@@ -15,7 +15,7 @@ import Excepciones.ValorInvalido;
  */
 public class UsuarioMapper {
     public UsuarioDto ToDto(Usuario usuario){
-        return new UsuarioDto(usuario.getUsuario(),usuario.getContrasena().hashCode(),usuario.getRol().getRoles());
+        return new UsuarioDto(usuario.getUsuario(),usuario.getContrasena(),usuario.getRol().getRoles());
     }
     
     public Usuario ToEntity(UsuarioDto usuarioDto, Roles rol) throws ValorInvalido{
