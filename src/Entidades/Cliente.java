@@ -45,18 +45,11 @@ public class Cliente {
         this.ComprasRealizadas = ComprasRealizadas;
     }
     
-    private String HacerPropio(String txt) {
-        txt = txt.trim().toLowerCase();
-        txt= txt.substring(0);
-        String txt2=txt.substring(1, txt.length());
-        return txt+txt2;
-    }
-    
     public String GenerarNombreCompleto(){
-        String nombreP1 = HacerPropio(Nombre1);
-        String nombreP2 = HacerPropio(Nombre2);
-        String apellidoP1 = HacerPropio(Apellido1);
-        String apellidoP2 = HacerPropio(Apellido2);
+        String nombreP1 = Nombre1;
+        String nombreP2 = Nombre2;
+        String apellidoP1 = Apellido1;
+        String apellidoP2 = Apellido2;
         
         return nombreP1+" "+nombreP2+" "+apellidoP1+" "+apellidoP2;
     }

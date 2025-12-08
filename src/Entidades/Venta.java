@@ -5,7 +5,7 @@
 package Entidades;
 
 import java.io.IOException;
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
@@ -19,7 +19,7 @@ import org.apache.pdfbox.pdmodel.font.Standard14Fonts;
  */
 public class Venta {
     private int Id;
-    private LocalDateTime Fecha;
+    private LocalDate Fecha;
     private Cliente Cliente;
     private Producto[] ProductosVendidos;
     private int[] CantidadProd;
@@ -29,7 +29,7 @@ public class Venta {
     private double Total;
 
     public int getId() {return Id;}
-    public LocalDateTime getFecha() {return Fecha;}
+    public LocalDate getFecha() {return Fecha;}
     public Cliente getCliente() {return Cliente;}
     public Producto[] getProductosVendidos() {return ProductosVendidos;}
     public int[] getCantidadProd() {return CantidadProd;}
@@ -42,7 +42,8 @@ public class Venta {
     public void setCantidadProd(int[] CantidadProd) {this.CantidadProd = CantidadProd;}
     public void setPrecioProd(double[] PrecioProd) {this.PrecioProd = PrecioProd;}
 
-    public Venta(LocalDateTime Fecha, Cliente Cliente, Producto[] ProductosVendidos, int[] CantidadProd, double[] PrecioProd) {
+    public Venta(int Id, LocalDate Fecha, Cliente Cliente, Producto[] ProductosVendidos, int[] CantidadProd, double[] PrecioProd) {
+        this.Id = Id;
         this.Fecha = Fecha;
         this.Cliente = Cliente;
         this.ProductosVendidos = ProductosVendidos;
@@ -84,6 +85,9 @@ public class Venta {
         String detalleProductos = GenerarDetalleProductos();
         double montoImpuesto = Subtotal * (Impuesto - 1);
 
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        String fechaFormateada = Fecha.format(formatter);
+
         return String.format(
                 "Fecha: %s%n"
                 + "Cliente: %s%n"
@@ -93,7 +97,7 @@ public class Venta {
                 + "Subtotal: ¢%.2f%n"
                 + "Impuesto (%.0f%%): ¢%.2f%n"
                 + "Total: ¢%.2f%n",
-                Fecha,
+                fechaFormateada,
                 Cliente.GenerarNombreCompleto(),
                 detalleProductos,
                 Subtotal,

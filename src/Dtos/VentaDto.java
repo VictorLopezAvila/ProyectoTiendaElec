@@ -12,22 +12,14 @@ public class VentaDto {
     private int Id;
     private String Fecha;
     private String Cliente;
-    private int[] ProductosVendidos;
-    private int[] CantidadProd;
-    private double[] PrecioProd;
 
     public int getId() {return Id;}
     public String getFecha() {return Fecha;}
     public String getCliente() {return Cliente;}
-    public int[] getProductosVendidos() {return ProductosVendidos;}
-    public int[] getCantidadProd() {return CantidadProd;}
-    public double[] getPrecioProd() {return PrecioProd;}
 
-    public VentaDto(String Fecha, String Cliente, int[] ProductosVendidos, int[] CantidadProd, double[] PrecioProd) {
+    public VentaDto(int Id, String Fecha, String Cliente) {
+        this.Id = Id;
         this.Fecha = Fecha;
         this.Cliente = Cliente;
-        this.ProductosVendidos = ProductosVendidos;
-        this.CantidadProd = CantidadProd;
-        this.PrecioProd = PrecioProd;
     }
 }
