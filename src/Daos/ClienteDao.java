@@ -32,7 +32,7 @@ public class ClienteDao {
         return DriverManager.getConnection(url, user, password);
     }
     
-    public void guardar(ClienteDto dto) {
+    public void guardar(ClienteDto dto) throws Exception {
         try {
             Connection cn = getConnection();
             PreparedStatement ps = cn.prepareStatement("INSERT INTO clientes VALUES (?,?,?,?,?,?,?,?,?)");
@@ -47,22 +47,22 @@ public class ClienteDao {
             ps.setInt(9, dto.getComprasRealizadas());
             ps.execute();
         } catch (SQLException ex) {
-            System.out.println("Error al conectar" + ex);
+            throw new Exception("Error al conectar" + ex);
         }
     }
     
-    public void eliminar(String cedula) {
+    public void eliminar(String cedula) throws Exception {
         try {
             Connection cn = getConnection();
             PreparedStatement ps = cn.prepareStatement("DELETE FROM clientes WHERE cedula=?");
             ps.setString(1, cedula);
             ps.execute();
         } catch (SQLException ex) {
-            System.out.println("Error al conectar" + ex);
+            throw new Exception("Error al conectar" + ex);
         }
     }
 
-    public void actualizar(ClienteDto dto) {
+    public void actualizar(ClienteDto dto) throws Exception {
         try {
             Connection cn = getConnection();
             PreparedStatement ps = cn.prepareStatement("UPDATE clientes SET direccion=?, telefono=?,correo=?  WHERE cedula=? ");
@@ -72,11 +72,11 @@ public class ClienteDao {
             ps.setString(4, dto.getCedula());
             ps.execute();
         } catch (SQLException ex) {
-            System.out.println("Error al conectar" + ex);
+            throw new Exception("Error al conectar" + ex);
         }
     }
 
-    public ClienteDto buscar(String cedula) {
+    public ClienteDto buscar(String cedula) throws Exception {
         try {
             Connection cn = getConnection();
             PreparedStatement ps = cn.prepareStatement("SELECT * FROM clientes WHERE cedula=?");
@@ -86,11 +86,11 @@ public class ClienteDao {
                 return new ClienteDto(rs.getString(1),rs.getString(2),rs.getString(3),rs.getString(4),rs.getString(5),rs.getString(6),rs.getString(7),rs.getString(8),rs.getInt(9));
             }
         } catch (SQLException ex) {
-            System.out.println("Error al conectar" + ex);
+            throw new Exception("Error al conectar" + ex);
         }
         return null;
     }
-    public List<ClienteDto> obtenerTodo(){ 
+    public List<ClienteDto> obtenerTodo() throws Exception{ 
         try {
             Connection cn = getConnection();
             PreparedStatement ps = cn.prepareStatement("SELECT * FROM clientes");
@@ -101,8 +101,7 @@ public class ClienteDao {
             }
             return list;
         } catch (SQLException ex) {
-            System.out.println("Error: "+ex);
+            throw new Exception("Error: "+ex);
         }
-        return null;
     }
 }

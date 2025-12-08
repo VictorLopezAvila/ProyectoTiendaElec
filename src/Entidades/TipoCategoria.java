@@ -9,7 +9,7 @@ package Entidades;
  * @author duvan
  */
 public enum TipoCategoria {
-    PERIFERICOS("periferico"),COMPONENTES("componentes");
+    PERIFERICOS("perifericos"),COMPONENTES("componentes");
     
     private String categoria;
 

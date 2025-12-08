@@ -32,7 +32,7 @@ public class VentaDao {
         return DriverManager.getConnection(url, user, password);
     }
     
-    public void guardar(VentaDto dto) {
+    public void guardar(VentaDto dto) throws Exception {
         try {
             Connection cn = getConnection();
             PreparedStatement ps = cn.prepareStatement("INSERT INTO ventas VALUES (?,?,?)");
@@ -41,22 +41,22 @@ public class VentaDao {
             ps.setString(3, dto.getCliente());
             ps.execute();
         } catch (SQLException ex) {
-            System.out.println("Error al conectar" + ex);
+            throw new Exception("Error al conectar" + ex);
         }
     }
     
-    public void eliminar(String idVenta) {
+    public void eliminar(String idVenta) throws Exception {
         try {
             Connection cn = getConnection();
             PreparedStatement ps = cn.prepareStatement("DELETE FROM ventas WHERE id_venta=?");
             ps.setString(1, idVenta);
             ps.execute();
         } catch (SQLException ex) {
-            System.out.println("Error al conectar" + ex);
+            throw new Exception("Error al conectar" + ex);
         }
     }
 
-    public VentaDto buscar(String idVenta) {
+    public VentaDto buscar(String idVenta) throws Exception {
         try {
             Connection cn = getConnection();
             PreparedStatement ps = cn.prepareStatement("SELECT * FROM ventas WHERE id_venta=?");
@@ -66,12 +66,12 @@ public class VentaDao {
                 return new VentaDto(rs.getInt(1),rs.getString(2),rs.getString(3));
             }
         } catch (SQLException ex) {
-            System.out.println("Error al conectar" + ex);
+            throw new Exception("Error al conectar" + ex);
         }
         return null;
     }
     
-    public List<VentaDto> obtenerTodo(){ 
+    public List<VentaDto> obtenerTodo() throws Exception{ 
         try {
             Connection cn = getConnection();
             PreparedStatement ps = cn.prepareStatement("SELECT * FROM ventas");
@@ -82,8 +82,7 @@ public class VentaDao {
             }
             return list;
         } catch (SQLException ex) {
-            System.out.println("Error: "+ex);
+            throw new Exception("Error: "+ex);
         }
-        return null;
     }
 }

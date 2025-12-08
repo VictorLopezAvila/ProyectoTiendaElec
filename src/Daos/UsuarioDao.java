@@ -32,7 +32,7 @@ public class UsuarioDao {
         return DriverManager.getConnection(url, user, password);
     }
     
-    public void guardar(UsuarioDto dto) {
+    public void guardar(UsuarioDto dto) throws Exception {
         try {
             Connection cn = getConnection();
             PreparedStatement ps = cn.prepareStatement("INSERT INTO usuarios VALUES (?,?,?,?)");
@@ -42,22 +42,22 @@ public class UsuarioDao {
             ps.setString(4, dto.getRol());
             ps.execute();
         } catch (SQLException ex) {
-            System.out.println("Error al conectar" + ex);
+            throw new Exception("Error al conectar" + ex);
         }
     }
     
-    public void eliminar(String id) {
+    public void eliminar(String id) throws Exception {
         try {
             Connection cn = getConnection();
             PreparedStatement ps = cn.prepareStatement("DELETE FROM usuarios WHERE id_usuario=?");
             ps.setString(1, id);
             ps.execute();
         } catch (SQLException ex) {
-            System.out.println("Error al conectar" + ex);
+            throw new Exception("Error al conectar" + ex);
         }
     }
 
-    public void actualizar(UsuarioDto dto) {
+    public void actualizar(UsuarioDto dto) throws Exception {
         try {
             Connection cn = getConnection();
             PreparedStatement ps = cn.prepareStatement("UPDATE usuarios SET password_hash=?  WHERE id_usuario=? ");
@@ -65,11 +65,11 @@ public class UsuarioDao {
             ps.setString(2, dto.getId());
             ps.execute();
         } catch (SQLException ex) {
-            System.out.println("Error al conectar" + ex);
+            throw new Exception("Error al conectar" + ex);
         }
     }
 
-    public UsuarioDto buscar(String nombre) {
+    public UsuarioDto buscar(String nombre) throws Exception {
         try {
             Connection cn = getConnection();
             PreparedStatement ps = cn.prepareStatement("SELECT * FROM usuarios WHERE id_usuario=?");
@@ -79,12 +79,12 @@ public class UsuarioDao {
                 return new UsuarioDto(rs.getString(2),rs.getInt(3),rs.getString(4));
             }
         } catch (SQLException ex) {
-            System.out.println("Error al conectar" + ex);
+            throw new Exception("Error al conectar" + ex);
         }
         return null;
     } 
     
-    public List<UsuarioDto> obtenerTodo(){ 
+    public List<UsuarioDto> obtenerTodo() throws Exception{ 
         try {
             Connection cn = getConnection();
             PreparedStatement ps = cn.prepareStatement("SELECT * FROM usuarios");
@@ -95,8 +95,7 @@ public class UsuarioDao {
             }
             return list;
         } catch (SQLException ex) {
-            System.out.println("Error: "+ex);
+            throw new Exception("Error: "+ex);
         }
-        return null;
     }
 }

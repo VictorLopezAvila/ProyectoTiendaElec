@@ -32,7 +32,7 @@ public class ProductoDao {
         return DriverManager.getConnection(url, user, password);
     }
     
-    public void guardar(ProductoDto dto) {
+    public void guardar(ProductoDto dto) throws Exception {
         try {
             Connection cn = getConnection();
             PreparedStatement ps = cn.prepareStatement("INSERT INTO productos VALUES (?,?,?,?,?,?,?)");
@@ -45,22 +45,22 @@ public class ProductoDao {
             ps.setBoolean(7, dto.isEstado());
             ps.execute();
         } catch (SQLException ex) {
-            System.out.println("Error al conectar" + ex);
+            throw new Exception("Error al conectar" + ex);
         }
     }
     
-    public void eliminar(String Nombre) {
+    public void eliminar(String Nombre) throws Exception {
         try {
             Connection cn = getConnection();
             PreparedStatement ps = cn.prepareStatement("DELETE FROM productos WHERE nombre=?");
             ps.setString(1, Nombre);
             ps.execute();
         } catch (SQLException ex) {
-            System.out.println("Error al conectar" + ex);
+            throw new Exception("Error al conectar" + ex);
         }
     }
 
-    public void actualizar(ProductoDto dto) {
+    public void actualizar(ProductoDto dto) throws Exception {
         try {
             Connection cn = getConnection();
             PreparedStatement ps = cn.prepareStatement("UPDATE productos SET precio=?,stock=?  WHERE nombre=? ");
@@ -69,11 +69,11 @@ public class ProductoDao {
             ps.setString(2, dto.getNombre());
             ps.execute();
         } catch (SQLException ex) {
-            System.out.println("Error al conectar" + ex);
+            throw new Exception("Error al conectar" + ex);
         }
     }
 
-    public ProductoDto buscar(String nombre) {
+    public ProductoDto buscar(String nombre) throws Exception {
         try {
             Connection cn = getConnection();
             PreparedStatement ps = cn.prepareStatement("SELECT * FROM productos WHERE nombre=?");
@@ -83,12 +83,12 @@ public class ProductoDao {
                 return new ProductoDto(rs.getString(1),rs.getString(2),rs.getDouble(3),rs.getInt(4),rs.getInt(5));
             }
         } catch (SQLException ex) {
-            System.out.println("Error al conectar" + ex);
+            throw new Exception("Error al conectar" + ex);
         }
         return null;
     }
     
-    public ProductoDto buscarPorId(int id) {
+    public ProductoDto buscarPorId(int id) throws Exception {
         try {
             Connection cn = getConnection();
             PreparedStatement ps = cn.prepareStatement("SELECT * FROM productos WHERE id_producto=?");
@@ -98,12 +98,12 @@ public class ProductoDao {
                 return new ProductoDto(rs.getString(1),rs.getString(2),rs.getDouble(3),rs.getInt(4),rs.getInt(5));
             }
         } catch (SQLException ex) {
-            System.out.println("Error al conectar" + ex);
+            throw new Exception("Error al conectar" + ex);
         }
         return null;
     } 
     
-    public List<ProductoDto> obtenerTodo(){ 
+    public List<ProductoDto> obtenerTodo() throws Exception{ 
         try {
             Connection cn = getConnection();
             PreparedStatement ps = cn.prepareStatement("SELECT * FROM productos");
@@ -114,8 +114,7 @@ public class ProductoDao {
             }
             return list;
         } catch (SQLException ex) {
-            System.out.println("Error: "+ex);
+            throw new Exception("Error: "+ex);
         }
-        return null;
     }
 }

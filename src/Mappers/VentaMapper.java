@@ -10,7 +10,7 @@ import Entidades.Cliente;
 import Entidades.Producto;
 import Excepciones.ValorInvalido;
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
+import java.util.List;
 
 /**
  *
@@ -22,9 +22,20 @@ public class VentaMapper {
         return new VentaDto(venta.getId(), venta.getFecha().toString(), venta.getCliente().getCedula());
     }
 
-    public Venta ToEntidad(VentaDto dto, Cliente cliente, Producto[] productos, int[] cantidades, double[] precios) throws ValorInvalido {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        LocalDate fecha = LocalDate.parse(dto.getFecha(), formatter);
-        return new Venta(dto.getId(), fecha, cliente, productos, cantidades, precios);
+    public Venta toEntityFromList(
+            VentaDto dto,
+            Cliente cliente,
+            List<Producto> productos,
+            List<Integer> cantidades,
+            List<Double> precios
+    ) throws ValorInvalido {
+
+        LocalDate fecha = LocalDate.parse(dto.getFecha());
+
+        Producto[] arrProductos = productos.toArray(new Producto[0]);
+        int[] arrCantidades = cantidades.stream().mapToInt(Integer::intValue).toArray();
+        double[] arrPrecios = precios.stream().mapToDouble(Double::doubleValue).toArray();
+
+        return new Venta(dto.getId(), fecha, cliente, arrProductos, arrCantidades, arrPrecios);
     }
 }

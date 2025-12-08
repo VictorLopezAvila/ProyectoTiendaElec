@@ -32,7 +32,7 @@ public class ProveedorDao {
         return DriverManager.getConnection(url, user, password);
     }
     
-    public void guardar(ProveedorDto dto) {
+    public void guardar(ProveedorDto dto) throws Exception {
         try {
             Connection cn = getConnection();
             PreparedStatement ps = cn.prepareStatement("INSERT INTO proveedores VALUES (?,?,?)");
@@ -41,22 +41,22 @@ public class ProveedorDao {
             ps.setString(4, dto.getDireccion());
             ps.execute();
         } catch (SQLException ex) {
-            System.out.println("Error al conectar" + ex);
+            throw new Exception("Error al conectar" + ex);
         }
     }
     
-    public void eliminar(String id) {
+    public void eliminar(String id) throws Exception {
         try {
             Connection cn = getConnection();
             PreparedStatement ps = cn.prepareStatement("DELETE FROM proveedores WHERE id_proveedor=?");
             ps.setString(1, id);
             ps.execute();
         } catch (SQLException ex) {
-            System.out.println("Error al conectar" + ex);
+            throw new Exception("Error al conectar" + ex);
         }
     }
 
-    public void actualizar(ProveedorDto dto) {
+    public void actualizar(ProveedorDto dto) throws Exception {
         try {
             Connection cn = getConnection();
             PreparedStatement ps = cn.prepareStatement("UPDATE proveedores SET contacto=?,direccion=?  WHERE id_proveedor=? ");
@@ -65,11 +65,11 @@ public class ProveedorDao {
             ps.setInt(3,dto.getId());
             ps.execute();
         } catch (SQLException ex) {
-            System.out.println("Error al conectar" + ex);
+            throw new Exception("Error al conectar" + ex);
         }
     }
 
-    public ProveedorDto buscar(String nombre) {
+    public ProveedorDto buscar(String nombre) throws Exception {
         try {
             Connection cn = getConnection();
             PreparedStatement ps = cn.prepareStatement("SELECT * FROM proveedores WHERE id_proveedor=?");
@@ -79,12 +79,12 @@ public class ProveedorDao {
                 return new ProveedorDto(rs.getInt(1),rs.getString(2),rs.getString(3),rs.getString(4));
             }
         } catch (SQLException ex) {
-            System.out.println("Error al conectar" + ex);
+            throw new Exception("Error al conectar" + ex);
         }
         return null;
     } 
     
-    public List<ProveedorDto> obtenerTodo(){ 
+    public List<ProveedorDto> obtenerTodo() throws Exception{ 
         try {
             Connection cn = getConnection();
             PreparedStatement ps = cn.prepareStatement("SELECT * FROM proveedores");
@@ -95,8 +95,7 @@ public class ProveedorDao {
             }
             return list;
         } catch (SQLException ex) {
-            System.out.println("Error: "+ex);
+            throw new Exception("Error: "+ex);
         }
-        return null;
     }
 }
