@@ -17,7 +17,7 @@ public class VentaMapper {
         return new VentaDto(venta.getId(),venta.getFecha().toString(),venta.getCliente().getCedula());
     }
     
-    public Venta ToEntidad(VentaDto dto){
-        
-    }
+//    public Venta ToEntidad(VentaDto dto){
+//        
+//    }
 }

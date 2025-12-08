@@ -6,6 +6,7 @@ package Mappers;
 
 import Entidades.Proveedor;
 import Dtos.ProveedorDto;
+import Excepciones.ValorInvalido;
 
 /**
  *
@@ -16,7 +17,7 @@ public class ProveedorMapper {
         return new ProveedorDto(proveedor.getId(),proveedor.getNombre(),proveedor.getTelefono(),proveedor.getDireccion());
     }
     
-    public Proveedor ToEntity(ProveedorDto proveedorDto){
+    public Proveedor ToEntity(ProveedorDto proveedorDto) throws ValorInvalido{
         return new Proveedor(proveedorDto.getId(),proveedorDto.getNombre(),proveedorDto.getTelefono(),proveedorDto.getDireccion());
     }
 }

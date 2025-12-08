@@ -8,6 +8,7 @@ import Entidades.Producto;
 import Entidades.TipoCategoria;
 import Entidades.Proveedor;
 import Dtos.ProductoDto;
+import Excepciones.ValorInvalido;
 
 /**
  *
@@ -15,11 +16,11 @@ import Dtos.ProductoDto;
  */
 public class ProductoMapper {
     public ProductoDto ToDto(Producto producto){
-        return new ProductoDto(producto.getId(),producto.getNombre(),producto.getCategoria().toString(),
+        return new ProductoDto(producto.getNombre(),producto.getCategoria().toString(),
         producto.getPrecio(),producto.getStock(),producto.getProveedor().getId());
     }
     
-    public Producto ToEntity(ProductoDto dto, TipoCategoria tipo, Proveedor proveedor){
+    public Producto ToEntity(ProductoDto dto, TipoCategoria tipo, Proveedor proveedor) throws ValorInvalido{
         return new Producto(dto.getNombre(),tipo,dto.getPrecio(),dto.getStock(),proveedor);
     }
 }

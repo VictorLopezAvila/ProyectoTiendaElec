@@ -7,6 +7,7 @@ package Mappers;
 import Entidades.Usuario;
 import Entidades.Roles;
 import Dtos.UsuarioDto;
+import Excepciones.ValorInvalido;
 
 /**
  *
@@ -17,7 +18,7 @@ public class UsuarioMapper {
         return new UsuarioDto(usuario.getUsuario(),usuario.getContrasena().hashCode(),usuario.getRol().getRoles());
     }
     
-    public Usuario ToEntity(UsuarioDto usuarioDto, Roles rol){
+    public Usuario ToEntity(UsuarioDto usuarioDto, Roles rol) throws ValorInvalido{
         return new Usuario(usuarioDto.getUsuario(),String.valueOf(usuarioDto.getContrasena()),rol);
     }
 }

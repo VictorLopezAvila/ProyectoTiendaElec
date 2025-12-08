@@ -27,11 +27,11 @@ public class Producto {
     public Proveedor getProveedor() {return Proveedor;}
     public boolean isEstado() {return Estado;}
     
-    public void setPrecio(double Precio) {this.Precio = Precio;}
-    public void setStock(int Stock) {this.Stock = Stock;}
+    public void setPrecio(double Precio) throws ValorInvalido {ValidarPrecio(Precio);this.Precio = Precio;}
+    public void setStock(int Stock) throws ValorInvalido {ValidarStock(Stock);this.Stock = Stock;}
 
     public Producto(String Nombre, TipoCategoria Categoria, double Precio, int Stock, Proveedor Proveedor) throws ValorInvalido {
-        this.Id = Nombre.hashCode();
+        this.Id = Nombre.toLowerCase().trim().hashCode();
         ValidarNombre(Nombre);
         this.Nombre = Nombre;
         ValidarCategoria(Categoria);

@@ -6,6 +6,7 @@ package Mappers;
 
 import Entidades.Cliente;
 import Dtos.ClienteDto;
+import Excepciones.ValorInvalido;
 
 /**
  *
@@ -18,7 +19,7 @@ public class ClienteMapper {
                 cliente.getCorreo(),cliente.getComprasRealizadas());
     }
     
-    public Cliente ToEntity(ClienteDto clienteDto){
+    public Cliente ToEntity(ClienteDto clienteDto) throws ValorInvalido{
         return new Cliente(clienteDto.getCedula(),clienteDto.getNombre1(),clienteDto.getNombre2()
                 ,clienteDto.getApellido1(),clienteDto.getApellido2(),clienteDto.getDireccion(),clienteDto.getTelefono(),
                 clienteDto.getCorreo(),clienteDto.getComprasRealizadas());
