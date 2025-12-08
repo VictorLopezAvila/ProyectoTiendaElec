@@ -7,6 +7,7 @@ package GUI;
 import Daos.UsuarioDao;
 import Dtos.UsuarioDto;
 import java.util.List;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -257,7 +258,7 @@ public class FrmUsuarios extends javax.swing.JFrame {
             cargarUsuariosEnTabla();
             limpiarCampos();
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JOptionPane.showMessageDialog(null,ex.getMessage(),"Error de Datos", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnGuardarActionPerformed
 
@@ -279,7 +280,7 @@ public class FrmUsuarios extends javax.swing.JFrame {
             CmbRol.setSelectedItem(dto.getRol());
 
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JOptionPane.showMessageDialog(null,ex.getMessage(),"Error de Datos", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnBuscarActionPerformed
 
@@ -301,7 +302,7 @@ public class FrmUsuarios extends javax.swing.JFrame {
             cargarUsuariosEnTabla();
             limpiarCampos();
         } catch (Exception ex) {
-            ex.printStackTrace();
+           JOptionPane.showMessageDialog(null,ex.getMessage(),"Error de Datos", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnActualizarActionPerformed
 
@@ -314,7 +315,7 @@ public class FrmUsuarios extends javax.swing.JFrame {
             cargarUsuariosEnTabla();
             limpiarCampos();
         } catch (Exception ex) {
-            ex.printStackTrace();
+           JOptionPane.showMessageDialog(null,ex.getMessage(),"Error de Datos", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnEliminarActionPerformed
 
@@ -347,7 +348,7 @@ public class FrmUsuarios extends javax.swing.JFrame {
             });
         }
     } catch (Exception ex) {
-        ex.printStackTrace();
+        JOptionPane.showMessageDialog(null,ex.getMessage(),"Error de Datos", JOptionPane.ERROR_MESSAGE);
     }
 }
     

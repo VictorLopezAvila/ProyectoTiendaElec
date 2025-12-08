@@ -6,6 +6,7 @@ package GUI;
 
 import Daos.ProveedorDao;
 import Dtos.ProveedorDto;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -224,7 +225,7 @@ public class FrmProveedores extends javax.swing.JFrame {
             cargarProveedoresEnTabla();
             limpiarcampos();
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JOptionPane.showMessageDialog(null,ex.getMessage(),"Error de Datos", JOptionPane.ERROR_MESSAGE);
         }
 
         
@@ -255,13 +256,12 @@ public class FrmProveedores extends javax.swing.JFrame {
             );
             proveedorDao.actualizar(dto);
         }
+            cargarProveedoresEnTabla();
+            limpiarcampos();
 
-        cargarProveedoresEnTabla();
-        limpiarcampos();
-
-    } catch (Exception ex) {
-        ex.printStackTrace();
-    }
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(null,ex.getMessage(),"Error de Datos", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_btnGuardarActionPerformed
 
     private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
@@ -281,7 +281,7 @@ public class FrmProveedores extends javax.swing.JFrame {
             TfdDireccion.setText(dto.getDireccion());
 
         } catch (Exception ex) {  
-            ex.printStackTrace();
+            JOptionPane.showMessageDialog(null,ex.getMessage(),"Error de Datos", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnBuscarActionPerformed
 

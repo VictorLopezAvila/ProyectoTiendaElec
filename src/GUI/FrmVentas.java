@@ -7,6 +7,7 @@ package GUI;
 import Daos.VentaDao;
 import Dtos.VentaDto;
 import java.util.List;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -256,7 +257,7 @@ public class FrmVentas extends javax.swing.JFrame {
         cargarVentasEnTabla();
         limpiarCampos();
     } catch (Exception ex) {
-        ex.printStackTrace();
+        JOptionPane.showMessageDialog(null,ex.getMessage(),"Error de Datos", JOptionPane.ERROR_MESSAGE);
     }
     }//GEN-LAST:event_btnGuardar1ActionPerformed
 
@@ -269,7 +270,7 @@ public class FrmVentas extends javax.swing.JFrame {
             cargarVentasEnTabla();
             limpiarCampos();
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JOptionPane.showMessageDialog(null,ex.getMessage(),"Error de Datos", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnEliminarActionPerformed
 
@@ -289,7 +290,7 @@ public class FrmVentas extends javax.swing.JFrame {
             TfdCliente.setText(dto.getCliente());
 
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JOptionPane.showMessageDialog(null,ex.getMessage(),"Error de Datos", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnBuscarActionPerformed
 
@@ -323,7 +324,7 @@ public class FrmVentas extends javax.swing.JFrame {
                 });
             }
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JOptionPane.showMessageDialog(null,ex.getMessage(),"Error de Datos", JOptionPane.ERROR_MESSAGE);
         }
     }
     

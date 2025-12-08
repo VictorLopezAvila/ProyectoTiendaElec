@@ -7,6 +7,7 @@ package GUI;
 import Daos.ClienteDao;
 import Dtos.ClienteDto;
 import java.util.List;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -339,7 +340,7 @@ public class FrmClientes extends javax.swing.JFrame {
             cargarClientesEnTabla(ClienteDao.obtenerTodo()); 
             limpiarcampos();  
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JOptionPane.showMessageDialog(null,ex.getMessage(),"Error de Datos", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnGuardarActionPerformed
 
@@ -362,7 +363,7 @@ public class FrmClientes extends javax.swing.JFrame {
             cargarClientesEnTabla(ClienteDao.obtenerTodo());    
             limpiarcampos();      
         } catch (Exception ex) {
-            ex.printStackTrace();
+            JOptionPane.showMessageDialog(null,ex.getMessage(),"Error de Datos", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnEliminarActionPerformed
 
@@ -391,7 +392,7 @@ public class FrmClientes extends javax.swing.JFrame {
             TfdCompRealizadas.setText(String.valueOf(dto.getComprasRealizadas()));
 
         } catch (Exception ex) {  
-            ex.printStackTrace();
+            JOptionPane.showMessageDialog(null,ex.getMessage(),"Error de Datos", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnBuscarActionPerformed
 

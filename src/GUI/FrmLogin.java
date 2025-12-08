@@ -8,6 +8,7 @@ import Controladores.UsuarioControlador_Inicio_Sesion;
 import Entidades.Roles;
 import Entidades.Usuario;
 import Excepciones.ValorInvalido;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -141,11 +142,11 @@ public class FrmLogin extends javax.swing.JFrame {
 
         } catch (ValorInvalido ex) {
             lblMensaje.setText(ex.getMessage());
-            ex.printStackTrace();
+            JOptionPane.showMessageDialog(null,ex.getMessage(),"Error de Datos", JOptionPane.ERROR_MESSAGE);
 
         } catch (Exception ex) {
             lblMensaje.setText("Error al iniciar sesión.");
-            ex.printStackTrace();
+            JOptionPane.showMessageDialog(null,ex.getMessage(),"Error de Datos", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnEntrarActionPerformed
 
