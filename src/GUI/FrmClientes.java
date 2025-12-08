@@ -303,16 +303,17 @@ public class FrmClientes extends javax.swing.JFrame {
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
         // Leer datos de los JTextField
         String cedula     = TfdCedula.getText().trim();
-        String nombre1    = TfdNombre2.getText().trim();
+        String nombre1    = TfdNombre1.getText().trim();
         String nombre2    = TfdNombre2.getText().trim();
-        String apellido1  = TfdApellido2.getText().trim();
+        String apellido1  = TfdApellido1.getText().trim();
         String apellido2  = TfdApellido2.getText().trim();
         String direccion  = TfdDireccion.getText().trim();
         String telefono   = TfdTelefono.getText().trim();
         String correo     = TfdCorreo.getText().trim();
+        String compras    = TfdCompRealizadas.getText().trim();
 
-        int comprasRealizadas = 0;
-            if (!TfdCompRealizadas.getText().trim().isEmpty()) {
+        int comprasRealizadas = Integer.parseInt(compras);
+        if (!TfdCompRealizadas.getText().trim().isEmpty()) {
             try {
                 comprasRealizadas = Integer.parseInt(
                         TfdCompRealizadas.getText().trim()
@@ -323,22 +324,12 @@ public class FrmClientes extends javax.swing.JFrame {
             }
         }
 
-        ClienteDto dto = new ClienteDto(
-                cedula,
-                nombre1,
-                nombre2,
-                apellido1,
-                apellido2,
-                direccion,
-                telefono,
-                correo,
-                comprasRealizadas
-        );
+        ClienteDto dto = new ClienteDto(cedula,nombre1,nombre2,apellido1,apellido2,direccion,telefono,correo,comprasRealizadas);
         // Llamar al DAO para guardar en la BD
          try {
-            ClienteDao.guardar(dto); 
             cargarClientesEnTabla(ClienteDao.obtenerTodo()); 
             limpiarcampos();  
+            ClienteDao.guardar(dto); 
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(null,ex.getMessage(),"Error de Datos", JOptionPane.ERROR_MESSAGE);
         }
@@ -400,8 +391,12 @@ public class FrmClientes extends javax.swing.JFrame {
         TfdCedula.setText("");
         TfdNombre1.setText("");
         TfdApellido1.setText("");
+        TfdNombre2.setText("");
+        TfdApellido2.setText("");
         TfdTelefono.setText("");
         TfdCorreo.setText("");
+        TfdDireccion.setText("");
+        TfdCompRealizadas.setText("");
     }
     
     private void cargarClientesEnTabla(List<ClienteDto> clientes) {
