@@ -95,7 +95,7 @@ public class ProductoDao {
             ps.setInt(1, id);
             ResultSet rs = ps.executeQuery();
             while (rs.next()){
-                return new ProductoDto(rs.getString(1),rs.getString(2),rs.getDouble(3),rs.getInt(4),rs.getInt(5));
+                return new ProductoDto(rs.getString(2),rs.getString(3),rs.getDouble(4),rs.getInt(5),rs.getInt(6));
             }
         } catch (SQLException ex) {
             throw new Exception("Error al conectar" + ex);
@@ -110,7 +110,7 @@ public class ProductoDao {
             ResultSet rs= ps.executeQuery();
             List<ProductoDto> list=new ArrayList(); 
             while (rs.next()){
-                list.add(new ProductoDto(rs.getString(1),rs.getString(2),rs.getDouble(3),rs.getInt(4),rs.getInt(5)));
+                list.add(new ProductoDto(rs.getString(2),rs.getString(3),rs.getDouble(4),rs.getInt(5),rs.getInt(6)));
             }
             return list;
         } catch (SQLException ex) {

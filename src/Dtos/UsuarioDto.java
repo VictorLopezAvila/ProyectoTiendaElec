@@ -11,15 +11,15 @@ package Dtos;
 public class UsuarioDto {
     private String Id;
     private String Usuario;
-    private int Contrasena;
+    private String Contrasena;
     private String Rol;
 
     public String getId() {return Id;}
     public String getUsuario() {return Usuario;}
-    public int getContrasena() {return Contrasena;}
+    public String getContrasena() {return Contrasena;}
     public String getRol() {return Rol;}
 
-    public UsuarioDto(String Usuario, int Contrasena, String Rol) {
+    public UsuarioDto(String Usuario, String Contrasena, String Rol) {
         this.Id = String.valueOf((Rol.toLowerCase().trim()+Usuario.toLowerCase().trim()).hashCode());
         this.Usuario = Usuario;
         this.Contrasena = Contrasena;

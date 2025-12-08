@@ -45,11 +45,11 @@ public class ProveedorDao {
         }
     }
     
-    public void eliminar(String id) throws Exception {
+    public void eliminar(int id) throws Exception {
         try {
             Connection cn = getConnection();
             PreparedStatement ps = cn.prepareStatement("DELETE FROM proveedores WHERE id_proveedor=?");
-            ps.setString(1, id);
+            ps.setInt(1, id);
             ps.execute();
         } catch (SQLException ex) {
             throw new Exception("Error al conectar" + ex);

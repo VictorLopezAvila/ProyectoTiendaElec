@@ -170,7 +170,7 @@ public class Venta {
         );
     }
 
-    private String generarNombreArchivoFactura() { //Nombre de cada archivo .pdf
+    public String generarNombreArchivoFactura() { //Nombre de cada archivo .pdf
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss");
         String fechaStr = Fecha.format(formatter);
 
@@ -181,7 +181,7 @@ public class Venta {
         return nombreCliente + "-" + fechaStr + ".pdf";
     }
 
-    private void guardarFacturaComoPdf(String rutaArchivo) throws IOException {
+    public void guardarFacturaComoPdf(String rutaArchivo) throws IOException {
         String contenido = GenerarInfoFactura();
 
         try (PDDocument documento = new PDDocument()) {

@@ -31,7 +31,7 @@ public class Cliente {
     public String getCorreo() {return Correo;}
     public int getComprasRealizadas() {return ComprasRealizadas;}
 
-    public void setDireccion(String Direccion) throws ValorInvalido {ValidarCorreo(Direccion);this.Direccion = Direccion;}
+    public void setDireccion(String Direccion) throws ValorInvalido {ValidarNoVacio(Direccion);this.Direccion = Direccion;}
     public void setTelefono(String Telefono) throws ValorInvalido {ValidarTelefono(Telefono);this.Telefono = Telefono;}
     public void setCorreo(String Correo) throws ValorInvalido {ValidarCorreo(Correo);this.Correo = Correo;}   
 

@@ -38,7 +38,7 @@ public class UsuarioDao {
             PreparedStatement ps = cn.prepareStatement("INSERT INTO usuarios VALUES (?,?,?,?)");
             ps.setString(1, dto.getId());
             ps.setString(2, dto.getUsuario());
-            ps.setInt(3, dto.getContrasena());
+            ps.setInt(3, dto.getContrasena().hashCode());
             ps.setString(4, dto.getRol());
             ps.execute();
         } catch (SQLException ex) {
@@ -61,7 +61,7 @@ public class UsuarioDao {
         try {
             Connection cn = getConnection();
             PreparedStatement ps = cn.prepareStatement("UPDATE usuarios SET password_hash=?  WHERE id_usuario=? ");
-            ps.setInt(1, dto.getContrasena());
+            ps.setInt(1, dto.getContrasena().hashCode());
             ps.setString(2, dto.getId());
             ps.execute();
         } catch (SQLException ex) {
@@ -69,14 +69,29 @@ public class UsuarioDao {
         }
     }
 
-    public UsuarioDto buscar(String nombre) throws Exception {
+    public UsuarioDto buscarPorNombre(String nombre) throws Exception {
         try {
             Connection cn = getConnection();
-            PreparedStatement ps = cn.prepareStatement("SELECT * FROM usuarios WHERE id_usuario=?");
+            PreparedStatement ps = cn.prepareStatement("SELECT * FROM usuarios WHERE username=?");
             ps.setString(1, nombre);
             ResultSet rs = ps.executeQuery();
             while (rs.next()){
-                return new UsuarioDto(rs.getString(2),rs.getInt(3),rs.getString(4));
+                return new UsuarioDto(rs.getString(2),rs.getString(3),rs.getString(4));
+            }
+        } catch (SQLException ex) {
+            throw new Exception("Error al conectar" + ex);
+        }
+        return null;
+    }
+    
+    public UsuarioDto buscarPorId(String id) throws Exception {
+        try {
+            Connection cn = getConnection();
+            PreparedStatement ps = cn.prepareStatement("SELECT * FROM usuarios WHERE id_usuario=?");
+            ps.setString(1, id);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()){
+                return new UsuarioDto(rs.getString(2),rs.getString(3),rs.getString(4));
             }
         } catch (SQLException ex) {
             throw new Exception("Error al conectar" + ex);
@@ -91,7 +106,7 @@ public class UsuarioDao {
             ResultSet rs= ps.executeQuery();
             List<UsuarioDto> list=new ArrayList(); 
             while (rs.next()){
-                list.add(new UsuarioDto(rs.getString(2),rs.getInt(3),rs.getString(4)));
+                list.add(new UsuarioDto(rs.getString(2),rs.getString(3),rs.getString(4)));
             }
             return list;
         } catch (SQLException ex) {
